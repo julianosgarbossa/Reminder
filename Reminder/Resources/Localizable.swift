@@ -1,0 +1,26 @@
+//
+//  Localizable.swift
+//  Reminder
+//
+//  Created by Juliano Sgarbossa on 07/12/26.
+//
+
+import Foundation
+
+enum Localizable {
+    enum LoginBottomSheet {
+        static let title = String(localized: "loginBottomSheet.title")
+        static let emailTitle = String(localized: "loginBottomSheet.email.title")
+        static let emailPlaceholder = String(localized: "loginBottomSheet.email.placeholder")
+        static let passwordTitle = String(localized: "loginBottomSheet.password.title")
+        static let passwordPlaceholder = String(localized: "loginBottomSheet.password.placeholder")
+        static let loginButtonTitle = String(localized: "loginBottomSheet.loginButton.title")
+        static let registerLabel = String(localized: "Localizable.LoginBottomSheet.registerLabel")
+        static let registerButtonTitle = String(localized: "Localizable.LoginBottomSheet.registerButtonTitle")
+    }
+    
+    enum LoginBottomSheetAlertError {
+        static let title = String(localized: "loginBottomSheet.alert.error.title")
+        static let actionRetry = String(localized: "loginBottomSheet.alert.error.action.retry")
+    }
+}

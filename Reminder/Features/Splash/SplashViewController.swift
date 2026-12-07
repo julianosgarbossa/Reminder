@@ -7,9 +7,27 @@
 
 import UIKit
 
+protocol SplashViewControllerDelegate: AnyObject {
+    func navigateToLoginBottonSheet(viewController: UIViewController, onSwipeDismiss: @escaping () -> Void)}
+
 class SplashViewController: UIViewController {
     
+    private weak var delegate: SplashViewControllerDelegate?
+    
+    func delegate(delegate: SplashViewControllerDelegate) {
+        self.delegate = delegate
+    }
+    
     private var screen: SplashScreen?
+    
+    @objc
+    func showLoginBottomSheet() {
+        guard presentedViewController == nil else { return }
+        animateLogoUp()
+        delegate?.navigateToLoginBottonSheet(viewController: self) { [weak self] in
+            self?.screen?.logoImageView.transform = .identity
+        }
+    }
     
     override func loadView() {
         screen = SplashScreen()
@@ -18,5 +36,39 @@ class SplashViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        tapGesture()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        startBreathingAnimation()
+    }
+    
+    private func tapGesture() {
+        let tap = UITapGestureRecognizer(target: self, action: #selector(showLoginBottomSheet))
+        view.addGestureRecognizer(tap)
+    }
+    
+    private func decideNavigationFlow() {
+        showLoginBottomSheet()
+    }
+}
+
+// MARK: - Animations
+extension SplashViewController {
+    private func startBreathingAnimation() {
+        UIView.animate(withDuration: 1.5, delay: 0.0) { [weak self] in
+            self?.screen?.logoImageView.transform = CGAffineTransform(scaleX: 1.1, y: 1.1)
+        } completion: { [weak self] _ in
+            self?.decideNavigationFlow()
+        }
+    }
+    
+    private func animateLogoUp() {
+        self.screen?.logoImageView.transform = .identity
+        UIView.animate(withDuration: 0.5, delay: 0.0, options: [.curveEaseOut]) { [weak self] in
+            guard let self else { return }
+            self.screen?.logoImageView.transform = CGAffineTransform(translationX: 0, y: -100)
+        }
     }
 }
