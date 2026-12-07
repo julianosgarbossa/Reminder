@@ -67,6 +67,50 @@
         }
       }
     },
+    "loginBottomSheet.alert.faceId.action.no" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não"
+          }
+        }
+      }
+    },
+    "loginBottomSheet.alert.faceId.action.yes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sim"
+          }
+        }
+      }
+    },
+    "loginBottomSheet.alert.faceId.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deseja habilitar o login por biometria?"
+          }
+        }
+      }
+    },
+    "loginBottomSheet.alert.faceId.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Habilitar FaceID"
+          }
+        }
+      }
+    },
     "loginBottomSheet.alert.message" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -26,6 +26,13 @@ enum Localizable {
         static let actionNo = String(localized: "loginBottomSheet.alert.action.no")
     }
     
+    enum LoginBottomSheetFaceIdAlert {
+        static let title = String(localized: "loginBottomSheet.alert.faceId.title")
+        static let message = String(localized: "loginBottomSheet.alert.faceId.message")
+        static let yesAction = String(localized: "loginBottomSheet.alert.faceId.action.yes")
+        static let noAction = String(localized: "loginBottomSheet.alert.faceId.action.no")
+    }
+    
     enum LoginBottomSheetAlertError {
         static let title = String(localized: "loginBottomSheet.alert.error.title")
         static let actionRetry = String(localized: "loginBottomSheet.alert.error.action.retry")

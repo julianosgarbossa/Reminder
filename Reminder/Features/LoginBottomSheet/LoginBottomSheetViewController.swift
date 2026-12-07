@@ -133,10 +133,7 @@ class LoginBottomSheetViewController: UIViewController {
         
         let saveAction = UIAlertAction(title: Localizable.LoginBottomSheetAlertSuccess.actionYes,
                                        style: .default) { [weak self] _ in
-            guard let self else { return }
-            let user = User(email: email, isUserSaved: true, hasFaceIdEnabled: false)
-            self.viewModel.saveLogin(user: user)
-            self.delegate?.navigateLoginToHome(viewController: self)
+            self?.viewModel.askEnableFaceId(email: email)
         }
         
         let cancelAction = UIAlertAction(title: Localizable.LoginBottomSheetAlertSuccess.actionNo,
@@ -148,6 +145,29 @@ class LoginBottomSheetViewController: UIViewController {
         alertController.addAction(saveAction)
         alertController.addAction(cancelAction)
         present(alertController, animated: true)
+    }
+    
+    private func presentFaceIdAlert(email: String) {
+        let alert = UIAlertController(title: Localizable.LoginBottomSheetFaceIdAlert.title,
+                                      message: Localizable.LoginBottomSheetFaceIdAlert.message,
+                                      preferredStyle: .alert)
+        
+        let yesAction = UIAlertAction(title: Localizable.LoginBottomSheetFaceIdAlert.yesAction, style: .default) { [weak self] _ in
+            guard let self else { return }
+            let user = User(email: email, isUserSaved: true, hasFaceIdEnabled: true)
+            self.viewModel.saveLogin(user: user)
+            self.delegate?.navigateLoginToHome(viewController: self)
+        }
+        
+        let noAction = UIAlertAction(title: Localizable.LoginBottomSheetFaceIdAlert.noAction, style: .cancel) { [weak self] _ in
+            guard let self else { return }
+            let user = User(email: email, isUserSaved: true, hasFaceIdEnabled: false)
+            self.viewModel.saveLogin(user: user)
+            self.delegate?.navigateLoginToHome(viewController: self)
+        }
+        alert.addAction(yesAction)
+        alert.addAction(noAction)
+        present(alert, animated: true)
     }
 }
 
@@ -175,5 +195,15 @@ extension LoginBottomSheetViewController: LoginBottomSheetViewModelDelegate {
     
     func loginFailure(error: String) {
         presentLoginErrorAlert(message: error)
+    }
+    
+    func successSupportBiometry(email: String) {
+        presentFaceIdAlert(email: email)
+    }
+    
+    func failureSupportBiometry(email: String) {
+        let user = User(email: email, isUserSaved: true, hasFaceIdEnabled: false)
+        viewModel.saveLogin(user: user)
+        delegate?.navigateLoginToHome(viewController: self)
     }
 }

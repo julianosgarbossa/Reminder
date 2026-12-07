@@ -41,6 +41,7 @@ class SplashViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         tapGesture()
+        configProtocols()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -50,6 +51,10 @@ class SplashViewController: UIViewController {
         startBreathingAnimation()
     }
     
+    private func configProtocols() {
+        viewModel.delegate(delegate: self)
+    }
+    
     private func tapGesture() {
         let tap = UITapGestureRecognizer(target: self, action: #selector(showLoginBottomSheet))
         view.addGestureRecognizer(tap)
@@ -57,7 +62,11 @@ class SplashViewController: UIViewController {
     
     private func decideNavigationFlow() {
         if viewModel.hasLoggedUser {
-            delegate?.navigateSplashToHome(viewController: self)
+            if let user = viewModel.loadUserSaved, user.hasFaceIdEnabled {
+                viewModel.authenticateWithFaceId()
+            } else {
+                delegate?.navigateSplashToHome(viewController: self)
+            }
         } else {
             showLoginBottomSheet()
         }
@@ -80,5 +89,15 @@ extension SplashViewController {
             guard let self else { return }
             self.screen?.logoImageView.transform = CGAffineTransform(translationX: 0, y: -100)
         }
+    }
+}
+
+extension SplashViewController: SplashViewModelDelegate {
+    func successAuthenticateWithFaceId() {
+        delegate?.navigateSplashToHome(viewController: self)
+    }
+    
+    func failureAuthenticateWithFaceId() {
+        showLoginBottomSheet()
     }
 }

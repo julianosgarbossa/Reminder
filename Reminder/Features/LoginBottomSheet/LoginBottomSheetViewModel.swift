@@ -7,10 +7,13 @@
 
 import Foundation
 import FirebaseAuth
+import LocalAuthentication
 
 protocol LoginBottomSheetViewModelDelegate: AnyObject {
     func loginSuccess(email: String)
     func loginFailure(error: String)
+    func successSupportBiometry(email: String)
+    func failureSupportBiometry(email: String)
 }
 
 final class LoginBottomSheetViewModel {
@@ -34,5 +37,17 @@ final class LoginBottomSheetViewModel {
     
     func saveLogin(user: User) {
         UserDefaultsManager.saveUser(user: user)
+    }
+    
+    func askEnableFaceId(email: String) {
+        let context = LAContext()
+        var error: NSError?
+        let supportBiometry = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
+       
+        if supportBiometry {
+            delegate?.successSupportBiometry(email: email)
+        } else {
+            delegate?.failureSupportBiometry(email: email)
+        }
     }
 }
