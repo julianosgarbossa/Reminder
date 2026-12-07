@@ -7,7 +7,17 @@
 
 import UIKit
 
+protocol LoginBottomSheetViewControllerDelegate: AnyObject {
+    func navigateToRegister(viewController: UIViewController)
+}
+
 class LoginBottomSheetViewController: UIViewController {
+    private weak var delegate: LoginBottomSheetViewControllerDelegate?
+    
+    func delegate(delegate: LoginBottomSheetViewControllerDelegate) {
+        self.delegate = delegate
+    }
+    
     var onSwipeDismiss: (() -> Void)?
 
     private let viewModel = LoginBottomSheetViewModel()
@@ -132,7 +142,7 @@ extension LoginBottomSheetViewController: LoginBottomSheetScreenDelegate {
     }
     
     func tappedRegisterButton() {
-        print("Navegar para tela de registro")
+        delegate?.navigateToRegister(viewController: self)
     }
 }
 

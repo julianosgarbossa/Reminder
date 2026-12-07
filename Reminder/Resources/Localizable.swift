@@ -23,4 +23,25 @@ enum Localizable {
         static let title = String(localized: "loginBottomSheet.alert.error.title")
         static let actionRetry = String(localized: "loginBottomSheet.alert.error.action.retry")
     }
+    
+    enum Register {
+        static let title = String(localized: "register.title")
+        static let description = String(localized: "register.description")
+        static let emailTitle = String(localized: "register.email.title")
+        static let emailPlaceholder = String(localized: "register.email.placeholder")
+        static let passwordTitle = String(localized: "register.password.title")
+        static let passwordPlaceholder = String(localized: "register.password.placeholder")
+        static let registerButtonTitle = String(localized: "register.registerButton.title")
+    }
+    
+    enum RegisterAlertError {
+        static let title = String(localized: "register.alert.error.title")
+        static let actionRetry = String(localized: "register.alert.error.action.retry")
+    }
+    
+    enum RegisterAlertSuccess {
+        static let title = String(localized: "register.alert.success.title")
+        static let message = String(localized: "register.alert.success.message")
+        static let ok = String(localized: "register.alert.success.action.ok")
+    }
 }

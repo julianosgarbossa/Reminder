@@ -9,7 +9,8 @@ import UIKit
 
 protocol ViewControllerFactoryProtocol: AnyObject {
     func makeSplashViewController(delegate: SplashViewControllerDelegate) -> SplashViewController
-    func makeLoginBottomSheetViewController() -> LoginBottomSheetViewController
+    func makeLoginBottomSheetViewController(delegate: LoginBottomSheetViewControllerDelegate) -> LoginBottomSheetViewController
+    func makeRegisterViewController(delegate: RegisterViewControllerDelegate) -> RegisterViewController
 }
 
 final class ViewControllerFactory: ViewControllerFactoryProtocol {
@@ -19,8 +20,15 @@ final class ViewControllerFactory: ViewControllerFactoryProtocol {
         return splashController
     }
     
-    func makeLoginBottomSheetViewController() -> LoginBottomSheetViewController {
+    func makeLoginBottomSheetViewController(delegate: LoginBottomSheetViewControllerDelegate) -> LoginBottomSheetViewController {
         let loginBottomSheetViewController = LoginBottomSheetViewController()
+        loginBottomSheetViewController.delegate(delegate: delegate)
         return loginBottomSheetViewController
+    }
+    
+    func makeRegisterViewController(delegate: RegisterViewControllerDelegate) -> RegisterViewController {
+        let registerViewController = RegisterViewController()
+        registerViewController.delegate(delegate: delegate)
+        return registerViewController
     }
 }

@@ -17,11 +17,15 @@ final class FlowCoordinator {
     func start() -> UIViewController {
         return viewControllerFactory.makeSplashViewController(delegate: self)
     }
+    
+    private func popViewController(viewController: UIViewController) {
+        viewController.navigationController?.popViewController(animated: true)
+    }
 }
 
 extension FlowCoordinator: SplashViewControllerDelegate {
     func navigateToLoginBottonSheet(viewController: UIViewController, onSwipeDismiss: @escaping () -> Void) {
-        let loginBottomSheetViewController = viewControllerFactory.makeLoginBottomSheetViewController()
+        let loginBottomSheetViewController = viewControllerFactory.makeLoginBottomSheetViewController(delegate: self)
         loginBottomSheetViewController.onSwipeDismiss = onSwipeDismiss
         let loginNavigationController = UINavigationController(rootViewController: loginBottomSheetViewController)
         loginNavigationController.modalPresentationStyle = .overCurrentContext
@@ -31,5 +35,18 @@ extension FlowCoordinator: SplashViewControllerDelegate {
         viewController.present(loginNavigationController, animated: false) {
             loginBottomSheetViewController.loginBottomSheetAnimateShow()
         }
+    }
+}
+
+extension FlowCoordinator: LoginBottomSheetViewControllerDelegate {
+    func navigateToRegister(viewController: UIViewController) {
+        let registerViewController = viewControllerFactory.makeRegisterViewController(delegate: self)
+        viewController.navigationController?.pushViewController(registerViewController, animated: true)
+    }
+}
+
+extension FlowCoordinator: RegisterViewControllerDelegate {
+    func backRegisterToLogin(viewController: UIViewController) {
+        popViewController(viewController: viewController)
     }
 }
