@@ -9,6 +9,7 @@ import UIKit
 
 protocol LoginBottomSheetViewControllerDelegate: AnyObject {
     func navigateToRegister(viewController: UIViewController)
+    func navigateLoginToHome(viewController: UIViewController)
 }
 
 class LoginBottomSheetViewController: UIViewController {
@@ -126,12 +127,26 @@ class LoginBottomSheetViewController: UIViewController {
     }
     
     private func presentSaveLoginAlert(email: String) {
-        let alertController = UIAlertController(title: "Sucesso",
-                                                message: "Login efetuado com sucesso, usuário: \(email)",
+        let alertController = UIAlertController(title: Localizable.LoginBottomSheetAlertSuccess.title,
+                                                message: Localizable.LoginBottomSheetAlertSuccess.message,
                                                 preferredStyle: .alert)
         
-        let okAction = UIAlertAction(title: "Ok", style: .cancel)
-        alertController.addAction(okAction)
+        let saveAction = UIAlertAction(title: Localizable.LoginBottomSheetAlertSuccess.actionYes,
+                                       style: .default) { [weak self] _ in
+            guard let self else { return }
+            let user = User(email: email, isUserSaved: true, hasFaceIdEnabled: false)
+            self.viewModel.saveLogin(user: user)
+            self.delegate?.navigateLoginToHome(viewController: self)
+        }
+        
+        let cancelAction = UIAlertAction(title: Localizable.LoginBottomSheetAlertSuccess.actionNo,
+                                         style: .cancel) { [weak self] _ in
+            guard let self else { return }
+            self.delegate?.navigateLoginToHome(viewController: self)
+        }
+        
+        alertController.addAction(saveAction)
+        alertController.addAction(cancelAction)
         present(alertController, animated: true)
     }
 }

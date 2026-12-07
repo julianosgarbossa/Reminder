@@ -31,4 +31,8 @@ final class LoginBottomSheetViewModel {
             }
         }
     }
+    
+    func saveLogin(user: User) {
+        UserDefaultsManager.saveUser(user: user)
+    }
 }

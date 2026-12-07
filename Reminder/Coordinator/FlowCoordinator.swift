@@ -21,6 +21,15 @@ final class FlowCoordinator {
     private func popViewController(viewController: UIViewController) {
         viewController.navigationController?.popViewController(animated: true)
     }
+    
+    private func showHome(viewController: UIViewController) {
+        let homeViewController = UIViewController()
+        homeViewController.view.backgroundColor = Color.primaryBlueBase
+        let homeNavigationController = UINavigationController(rootViewController: homeViewController)
+        homeNavigationController.modalPresentationStyle = .fullScreen
+        homeNavigationController.setNavigationBarHidden(true, animated: false)
+        viewController.present(homeNavigationController, animated: true)
+    }
 }
 
 extension FlowCoordinator: SplashViewControllerDelegate {
@@ -36,12 +45,20 @@ extension FlowCoordinator: SplashViewControllerDelegate {
             loginBottomSheetViewController.loginBottomSheetAnimateShow()
         }
     }
+    
+    func navigateSplashToHome(viewController: UIViewController) {
+        showHome(viewController: viewController)
+    }
 }
 
 extension FlowCoordinator: LoginBottomSheetViewControllerDelegate {
     func navigateToRegister(viewController: UIViewController) {
         let registerViewController = viewControllerFactory.makeRegisterViewController(delegate: self)
         viewController.navigationController?.pushViewController(registerViewController, animated: true)
+    }
+    
+    func navigateLoginToHome(viewController: UIViewController) {
+        showHome(viewController: viewController)
     }
 }
 

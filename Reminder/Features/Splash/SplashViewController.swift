@@ -8,7 +8,9 @@
 import UIKit
 
 protocol SplashViewControllerDelegate: AnyObject {
-    func navigateToLoginBottonSheet(viewController: UIViewController, onSwipeDismiss: @escaping () -> Void)}
+    func navigateToLoginBottonSheet(viewController: UIViewController, onSwipeDismiss: @escaping () -> Void)
+    func navigateSplashToHome(viewController: UIViewController)
+}
 
 class SplashViewController: UIViewController {
     
@@ -19,6 +21,8 @@ class SplashViewController: UIViewController {
     }
     
     private var screen: SplashScreen?
+    private let viewModel = SplashViewModel()
+    private var hasStartedFlow = false
     
     @objc
     func showLoginBottomSheet() {
@@ -41,6 +45,8 @@ class SplashViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        guard !hasStartedFlow else { return }
+        hasStartedFlow = true
         startBreathingAnimation()
     }
     
@@ -50,7 +56,11 @@ class SplashViewController: UIViewController {
     }
     
     private func decideNavigationFlow() {
-        showLoginBottomSheet()
+        if viewModel.hasLoggedUser {
+            delegate?.navigateSplashToHome(viewController: self)
+        } else {
+            showLoginBottomSheet()
+        }
     }
 }
 
