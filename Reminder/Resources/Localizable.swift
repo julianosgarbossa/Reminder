@@ -48,14 +48,24 @@ enum Localizable {
         static let registerButtonTitle = String(localized: "register.registerButton.title")
     }
     
+    enum RegisterAlertSuccess {
+        static let title = String(localized: "register.alert.success.title")
+        static let message = String(localized: "register.alert.success.message")
+        static let ok = String(localized: "register.alert.success.action.ok")
+    }
+    
     enum RegisterAlertError {
         static let title = String(localized: "register.alert.error.title")
         static let actionRetry = String(localized: "register.alert.error.action.retry")
     }
     
-    enum RegisterAlertSuccess {
-        static let title = String(localized: "register.alert.success.title")
-        static let message = String(localized: "register.alert.success.message")
-        static let ok = String(localized: "register.alert.success.action.ok")
+    enum Home {
+        static let welcome = String(localized: "home.welcome.title")
+        static let namePlaceholder = String(localized: "home.name.placeholder")
+        static let feedbackButtonTitle = String(localized: "home.feedbackButton.title")
+        static let buttonRecipeTitle = String(localized: "home.buttonRecipe.title")
+        static let buttonRecipeDescription = String(localized: "home.buttonRecipe.description")
+        static let buttonNewRecipeTitle = String(localized: "home.buttonNewRecipe.title")
+        static let buttonNewRecipeDescription = String(localized: "home.buttonNewRecipe.description")
     }
 }
