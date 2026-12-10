@@ -13,5 +13,9 @@ struct Image {
         static let userPhotoDefault = "userPhotoDefault"
         static let paper = "paper"
         static let pills = "pills"
+        static let onboardingImage01 = "image1"
+        static let onboardingImage02 = "image2"
+        static let onboardingImage03 = "image3"
+        static let onboardingImage04 = "image4"
     }
 }

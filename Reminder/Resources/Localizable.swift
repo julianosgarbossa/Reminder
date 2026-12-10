@@ -68,4 +68,23 @@ enum Localizable {
         static let buttonNewRecipeTitle = String(localized: "home.buttonNewRecipe.title")
         static let buttonNewRecipeDescription = String(localized: "home.buttonNewRecipe.description")
     }
+    
+    enum NewRecipe {
+        static let title = String(localized: "newRecipe.title")
+        static let description = String(localized: "newRecipe.description")
+        static let remedyTitle = String(localized: "newRecipe.remedy.title")
+        static let remedyPlaceholder = String(localized: "newRecipe.remedy.placeholder")
+        static let timeTitle = String(localized: "newRecipe.time.title")
+        static let timePlaceholder = String(localized: "newRecipe.time.placeholder")
+        static let recurrenceTitle = String(localized: "newRecipe.recurrence.title")
+        static let recurrencePlaceholder = String(localized: "newRecipe.recurrence.placeholder")
+        static let checkboxTitle = String(localized: "newRecipe.checkbox.title")
+        static let addButtonTitle = String(localized: "newRecipe.addButton.title")
+        static let timeDoneButtonTitle = String(localized: "newRecipe.time.done")
+        static let onboardingText01 = String(localized: "newRecipe.onboarding.text01")
+        static let onboardingText02 = String(localized: "newRecipe.onboarding.text02")
+        static let onboardingText03 = String(localized: "newRecipe.onboarding.text03")
+        static let onboardingText04 = String(localized: "newRecipe.onboarding.text04")
+    }
+
 }

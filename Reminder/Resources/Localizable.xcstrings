@@ -276,6 +276,171 @@
         }
       }
     },
+    "newRecipe.addButton.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar"
+          }
+        }
+      }
+    },
+    "newRecipe.checkbox.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomar agora"
+          }
+        }
+      }
+    },
+    "newRecipe.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione a sua prescrição médica para receber lembretes de quando tomar seu medicamento"
+          }
+        }
+      }
+    },
+    "newRecipe.onboarding.text01" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bem Vindo ao Onnboarding do Reminder"
+          }
+        }
+      }
+    },
+    "newRecipe.onboarding.text02" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para cadastrar seus remédios é super simples"
+          }
+        }
+      }
+    },
+    "newRecipe.onboarding.text03" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione o horário da primeira dose, e as subsequentes"
+          }
+        }
+      }
+    },
+    "newRecipe.onboarding.text04" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iremos te lembrar de tomar no horário correto."
+          }
+        }
+      }
+    },
+    "newRecipe.recurrence.placeholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione"
+          }
+        }
+      }
+    },
+    "newRecipe.recurrence.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorrência"
+          }
+        }
+      }
+    },
+    "newRecipe.remedy.placeholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome do medicamento"
+          }
+        }
+      }
+    },
+    "newRecipe.remedy.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remédio"
+          }
+        }
+      }
+    },
+    "newRecipe.time.done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluído"
+          }
+        }
+      }
+    },
+    "newRecipe.time.placeholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12:00"
+          }
+        }
+      }
+    },
+    "newRecipe.time.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horário"
+          }
+        }
+      }
+    },
+    "newRecipe.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova receita"
+          }
+        }
+      }
+    },
     "register.alert.error.action.retry" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -12,6 +12,7 @@ protocol ViewControllerFactoryProtocol: AnyObject {
     func makeLoginBottomSheetViewController(delegate: LoginBottomSheetViewControllerDelegate) -> LoginBottomSheetViewController
     func makeRegisterViewController(delegate: RegisterViewControllerDelegate) -> RegisterViewController
     func makeHomeViewController(delegate: HomeViewControllerDelegate) -> HomeViewController
+    func makeNewRecipeViewController(delegate: NewRecipeViewControllerDelegate) -> NewRecipeViewController
 }
 
 final class ViewControllerFactory: ViewControllerFactoryProtocol {
@@ -37,5 +38,11 @@ final class ViewControllerFactory: ViewControllerFactoryProtocol {
         let homeViewController = HomeViewController()
         homeViewController.delegate(delegate: delegate)
         return homeViewController
+    }
+    
+    func makeNewRecipeViewController(delegate: NewRecipeViewControllerDelegate) -> NewRecipeViewController {
+        let newRecipeViewController = NewRecipeViewController()
+        newRecipeViewController.delegate(delegate: delegate)
+        return newRecipeViewController
     }
 }

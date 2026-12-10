@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		3A9C6F3B30C6FCC00015D937 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3A9C6F3A30C6FCC00015D937 /* FirebaseAuth */; };
+		3A9C6F7530CAE7C50015D937 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 3A9C6F7430CAE7C50015D937 /* Lottie */; };
+		3A9C706330CB23D90015D937 /* ReminderFramework in Frameworks */ = {isa = PBXBuildFile; productRef = 3A9C706230CB23D90015D937 /* ReminderFramework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +43,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				3A9C6F3B30C6FCC00015D937 /* FirebaseAuth in Frameworks */,
+				3A9C706330CB23D90015D937 /* ReminderFramework in Frameworks */,
+				3A9C6F7530CAE7C50015D937 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +88,8 @@
 			name = Reminder;
 			packageProductDependencies = (
 				3A9C6F3A30C6FCC00015D937 /* FirebaseAuth */,
+				3A9C6F7430CAE7C50015D937 /* Lottie */,
+				3A9C706230CB23D90015D937 /* ReminderFramework */,
 			);
 			productName = Reminder;
 			productReference = 3A9C6EE930C6DDE60015D937 /* Reminder.app */;
@@ -116,6 +122,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				3A9C6F3930C6FCC00015D937 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				3A9C6F7330CAE7C50015D937 /* XCRemoteSwiftPackageReference "lottie-spm" */,
+				3A9C706130CB23D90015D937 /* XCRemoteSwiftPackageReference "ReminderFramework" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3A9C6EEA30C6DDE60015D937 /* Products */;
@@ -375,6 +383,22 @@
 				minimumVersion = 13.2.0;
 			};
 		};
+		3A9C6F7330CAE7C50015D937 /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.6.1;
+			};
+		};
+		3A9C706130CB23D90015D937 /* XCRemoteSwiftPackageReference "ReminderFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/julianosgarbossa/ReminderFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -382,6 +406,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 3A9C6F3930C6FCC00015D937 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAuth;
+		};
+		3A9C6F7430CAE7C50015D937 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A9C6F7330CAE7C50015D937 /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
+		3A9C706230CB23D90015D937 /* ReminderFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A9C706130CB23D90015D937 /* XCRemoteSwiftPackageReference "ReminderFramework" */;
+			productName = ReminderFramework;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

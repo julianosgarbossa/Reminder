@@ -78,4 +78,15 @@ extension FlowCoordinator: HomeViewControllerDelegate {
             }
         }
     }
+    
+    func navigateHomeToNewRecipe(viewController: UIViewController) {
+        let newRecipeViewController = viewControllerFactory.makeNewRecipeViewController(delegate: self)
+        viewController.navigationController?.pushViewController(newRecipeViewController, animated: true)
+    }
+}
+
+extension FlowCoordinator: NewRecipeViewControllerDelegate {
+    func backNewRecipeToHome(viewController: UIViewController) {
+        popViewController(viewController: viewController)
+    }
 }

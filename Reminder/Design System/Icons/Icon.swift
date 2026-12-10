@@ -13,6 +13,8 @@ struct Icon {
         static let logOut = "logOut"
         static let star = "star"
         static let arrow = "arrow"
+        static let plus = "plus"
+        static let checkmark = "checkmark"
     }
     
     static func image(named name: String, size: CGSize = CGSize(width: 25, height: 25)) -> UIImage? {

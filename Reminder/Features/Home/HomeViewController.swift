@@ -9,6 +9,7 @@ import UIKit
 
 protocol HomeViewControllerDelegate: AnyObject {
     func backHomeToLogin(viewController: UIViewController)
+    func navigateHomeToNewRecipe(viewController: UIViewController)
 }
 
 class HomeViewController: UIViewController {
@@ -62,7 +63,7 @@ extension HomeViewController: HomeScreenDelegate {
     }
     
     func tappedNewRecipe() {
-        print("Navegar para tela de nova receita")
+        delegate?.navigateHomeToNewRecipe(viewController: self)
     }
     
     func tappedFeedbackButton() {
