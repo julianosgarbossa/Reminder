@@ -69,6 +69,11 @@ enum Localizable {
         static let buttonNewRecipeDescription = String(localized: "home.buttonNewRecipe.description")
     }
     
+    enum MyRecipes {
+        static let title = String(localized: "myRecipes.title")
+        static let description = String(localized: "myRecipes.description")
+    }
+    
     enum NewRecipe {
         static let title = String(localized: "newRecipe.title")
         static let description = String(localized: "newRecipe.description")
@@ -86,5 +91,4 @@ enum Localizable {
         static let onboardingText03 = String(localized: "newRecipe.onboarding.text03")
         static let onboardingText04 = String(localized: "newRecipe.onboarding.text04")
     }
-
 }

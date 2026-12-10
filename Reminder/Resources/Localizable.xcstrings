@@ -276,6 +276,28 @@
         }
       }
     },
+    "myRecipes.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhe seus medicamentos cadastrados e gerencie lembretes"
+          }
+        }
+      }
+    },
+    "myRecipes.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minhas receitas"
+          }
+        }
+      }
+    },
     "newRecipe.addButton.title" : {
       "extractionState" : "manual",
       "localizations" : {

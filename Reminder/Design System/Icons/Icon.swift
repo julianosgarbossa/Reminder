@@ -15,6 +15,10 @@ struct Icon {
         static let arrow = "arrow"
         static let plus = "plus"
         static let checkmark = "checkmark"
+        static let add = "addRecipe"
+        static let trash = "trash"
+        static let clock = "clock"
+        static let loop = "repeat"
     }
     
     static func image(named name: String, size: CGSize = CGSize(width: 25, height: 25)) -> UIImage? {

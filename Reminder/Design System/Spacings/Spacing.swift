@@ -20,4 +20,6 @@ struct Spacing {
     static let homeProfileHeader: CGFloat = 300
     static let homeButtonIconBackground: CGFloat = 80
     static let homeButtonbackground: CGFloat = 112
+    static let myRecipesHeader: CGFloat = 270
+    static let backgroundViewHeight: CGFloat = 28
 }
