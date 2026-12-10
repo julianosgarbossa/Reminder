@@ -9,6 +9,8 @@ import Foundation
 
 final class UserDefaultsManager {
     private static let userKey = "userKey"
+    private static let userProfileImageKey = "userProfileImageKey"
+    private static let userNameKey = "userNameKey"
     
     static func saveUser(user: User) {
         let encoder = JSONEncoder()
@@ -29,5 +31,29 @@ final class UserDefaultsManager {
     
     static func removeUser() {
         UserDefaults.standard.removeObject(forKey: userKey)
+    }
+    
+    static func saveProfileImage(image: Data?) {
+        UserDefaults.standard.set(image, forKey: userProfileImageKey)
+    }
+    
+    static func loadProfileImage() -> Data? {
+        return UserDefaults.standard.data(forKey: userProfileImageKey)
+    }
+    
+    static func removeProfileImage() {
+        UserDefaults.standard.removeObject(forKey: userProfileImageKey)
+    }
+    
+    static func saveUserName(name: String) {
+        UserDefaults.standard.set(name, forKey: userNameKey)
+    }
+    
+    static func loadUserName() -> String? {
+        return UserDefaults.standard.string(forKey: userNameKey)
+    }
+    
+    static func removeUserName() {
+        UserDefaults.standard.removeObject(forKey: userNameKey)
     }
 }
